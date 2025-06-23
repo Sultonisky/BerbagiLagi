@@ -5,84 +5,103 @@ namespace App\Http\Controllers;
 use App\Models\Category;
 use Illuminate\Http\Request;
 
+/**
+ * Controller untuk mengelola kategori barang donasi
+ * Berisi fitur: lihat, tambah, edit, hapus kategori
+ */
 class CategoryController extends Controller
 {
-    public function index() // method index untuk menampilkan data
+    /**
+     * Tampilkan semua data kategori
+     * Method index untuk menampilkan data kategori di halaman index
+     */
+    public function index()
     {
-        $categories = Category::latest()->get();
+        $categories = Category::latest()->get(); // Ambil semua kategori, urut terbaru
         return view('backend.categories.index', compact('categories'));
     }
 
-    public function create() // untuk tampilan form create
+    /**
+     * Tampilkan form tambah kategori
+     * Untuk tampilan form create kategori baru
+     */
+    public function create()
     {
-        return view('backend.categories.create'); // buat tampilan form create untuk category
+        return view('backend.categories.create'); // Tampilkan form create kategori
     }
 
-    public function store(Request $request) // untuk menyimpan data / submit ke DB
+    /**
+     * Simpan data kategori baru ke database
+     * Untuk menyimpan data / submit ke database dari form create
+     */
+    public function store(Request $request)
     {
-        // validasi dahulu
+        // Validasi input dari form terlebih dahulu
         $request->validate([
             'name' => 'required|string|max:100|unique:categories,name',
         ]);
 
-        // jika lolos validasi maka data yg di submit dari form create akan disimpan ke DB
+        // Jika lolos validasi, data yang di-submit dari form create akan disimpan ke database
         Category::create([
             'name' => $request->name,
         ]);
 
-        //lalu redirect ke halaman index dengan alert success
-        return redirect()->route('backend.categories.index')->with('success', 'Kategori berhasil ditambahkan');
+        // Redirect ke halaman index dengan pesan sukses
+        return redirect()->route('categories.index')->with('success', 'Kategori berhasil ditambahkan');
     }
 
-    //untuk menampikan detail categorynya
+    /**
+     * Tampilkan detail kategori berdasarkan id
+     * Untuk menampilkan detail category
+     */
     public function show($id)
     {
-        // ambil data model Category berdasarkan idnya
-        $category = Category::findOrFail($id);
-
-        // buat view yg ngambil data dari model Category untuk menampilkan detail dari category
+        $category = Category::findOrFail($id); // Ambil data model Category berdasarkan id
         return view('backend.categories.show', compact('category'));
     }
 
-    // form untuk edit data category
+    /**
+     * Tampilkan form edit kategori
+     * Form untuk edit data category
+     */
     public function edit($id)
     {
-        // ambil data model Category berdasarkan idnya
-        $category = Category::findOrFail($id);
-
-        // buat view yg ngambil data dari model Category untuk menampilkan detail dari category
+        $category = Category::findOrFail($id); // Ambil data model Category berdasarkan id
         return view('backend.categories.edit', compact('category'));
     }
 
-    // jika form disubmit maka data akan di simpan
+    /**
+     * Update data kategori di database
+     * Jika form disubmit maka data akan disimpan
+     */
     public function update(Request $request, $id)
     {
-        // ambil data model Category berdasarkan idnya
-        $category = Category::findOrFail($id);
+        $category = Category::findOrFail($id); // Ambil data model Category berdasarkan id
 
-        // validasi inputan di form create
+        // Validasi input dari form edit
         $request->validate([
             'name' => 'required|string|max:100|unique:categories,name,' . $category->id,
         ]);
 
-        // jika inputannya lolos validasi maka data akan disimpan di DB
+        // Jika inputan lolos validasi, data akan disimpan di database
         $category->update([
             'name' => $request->name,
         ]);
 
-        // lalu redirect ke halaman index dengan alert success
-        return redirect()->route('backend.categories.index')->with('success', 'Kategori berhasil diperbarui');
+        // Redirect ke halaman index dengan pesan sukses
+        return redirect()->route('categories.index')->with('success', 'Kategori berhasil diperbarui');
     }
 
-    // untuk menghapus data category
+    /**
+     * Hapus data kategori dari database
+     * Untuk menghapus data category
+     */
     public function destroy($id)
     {
-        // ambil data model Category berdasarkan idnya
-        $category = Category::findOrFail($id);
-        // jika ada datanya maka hapus
-        $category->delete();
+        $category = Category::findOrFail($id); // Ambil data model Category berdasarkan id
+        $category->delete(); // Jika ada datanya maka hapus
 
-        // lalu redirect ke halaman index dengan alert success
-        return redirect()->route('backend.categories.index')->with('success', 'Kategori berhasil dihapus');
+        // Redirect ke halaman index dengan pesan sukses
+        return redirect()->route('categories.index')->with('success', 'Kategori berhasil dihapus');
     }
 }

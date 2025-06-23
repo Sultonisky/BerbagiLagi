@@ -24,15 +24,7 @@ class DatabaseSeeder extends Seeder
             'role' => 'admin',
             'foto' => '',
         ]);
-        // User::create([
-        //     'nama' => 'donatur123',
-        //     'email' => 'donatur123@gmail.com',
-        //     'phone' => '6288289210559',
-        //     'password' => bcrypt('donatur123'),
-        //     'address' => 'Jakarta',
-        //     'role' => 'donatur',
-        //     'foto' => '',
-        // ]);
+
         User::create([
             'nama' => 'user123',
             'email' => 'user123@gmail.com',

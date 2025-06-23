@@ -1,197 +1,368 @@
-/* public/assets/css/style.css */
+/* ========================================== */
+/* CSS HOME - STYLING HALAMAN BERANDA */
+/* ========================================== */
+/* 
+File ini berisi styling untuk halaman home/beranda
+Halaman ini menampilkan hero section, produk unggulan, dan testimoni
+Menggunakan layout yang modern dengan overlapping images dan responsive design
+*/
 
-/*HOME CSS*/
+/* 
+RESET CSS - PENGATURAN DASAR
+============================
+Mengatur margin, font family, dan warna dasar untuk seluruh halaman
+Font Segoe UI memberikan tampilan yang clean dan modern
+Background putih memberikan kontras yang baik untuk konten
+*/
 body {
-    margin: 0;
-    font-family: "Segoe UI", sans-serif;
-    background-color: #fff;
-    color: #333;
+    margin: 0; /* Menghilangkan margin default browser */
+    font-family: "Segoe UI", sans-serif; /* Font family untuk seluruh halaman */
+    background-color: #fff; /* Background color putih */
+    color: #333; /* Warna teks abu-abu gelap */
 }
 
-/* Navbar */
+/* 
+NAVBAR - NAVIGASI ATAS
+======================
+Navbar dengan background putih dan shadow untuk memberikan kedalaman
+Position sticky membuat navbar tetap di atas saat scroll
+Z-index 1000 memastikan navbar berada di atas konten lain
+*/
 .navbar {
-    background-color: #fff;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-    padding: 1rem 2rem;
-    position: sticky;
-    top: 0;
-    z-index: 1000;
+    background-color: #fff; /* Background navbar putih */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Shadow untuk efek kedalaman */
+    padding: 1rem 2rem; /* Padding atas bawah 1rem, kiri kanan 2rem */
+    position: sticky; /* Navbar tetap di atas saat scroll */
+    top: 0; /* Posisi di bagian atas */
+    z-index: 1000; /* Memastikan navbar di atas konten lain */
 }
 
+/* 
+NAV CONTAINER - CONTAINER NAVBAR
+================================
+Menggunakan flexbox untuk layout horizontal navbar
+Justify-content space-between membuat logo di kiri, menu di tengah, icon di kanan
+*/
 .nav-container {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+    display: flex; /* Menggunakan flexbox */
+    justify-content: space-between; /* Distribusi ruang antar elemen */
+    align-items: center; /* Posisi vertikal di tengah */
 }
 
+/* 
+NAV LINKS - MENU NAVIGASI
+=========================
+List menu navigasi dengan flexbox untuk layout horizontal
+Gap 2rem memberikan jarak antar menu
+Margin-left 675px untuk posisi menu di tengah (hardcoded)
+*/
 .nav-links {
-    list-style: none;
-    display: flex;
-    gap: 2rem;
-    margin-left: 675px;
+    list-style: none; /* Menghilangkan bullet points */
+    display: flex; /* Layout horizontal */
+    gap: 2rem; /* Jarak antar menu */
+    margin-left: 675px; /* Posisi menu di tengah */
 }
 
+/* 
+NAV LINKS ANCHOR - LINK MENU
+============================
+Styling untuk link menu dengan warna abu-abu dan font weight 500
+Text-decoration none menghilangkan garis bawah default
+*/
 .nav-links a {
-    text-decoration: none;
-    color: #333;
-    font-weight: 500;
+    text-decoration: none; /* Menghilangkan garis bawah */
+    color: #333; /* Warna teks abu-abu */
+    font-weight: 500; /* Ketebalan font medium */
 }
 
+/* 
+NAV LINK - STYLING LINK NAVIGASI
+================================
+Styling untuk link navigasi dengan efek hover dan active
+Transition 0.2s memberikan animasi smooth saat hover
+*/
 .nav-link {
-    position: relative;
-    color: #333;
-    font-weight: 500;
-    text-decoration: none;
-    transition: color 0.2s;
+    position: relative; /* Untuk positioning pseudo-element */
+    color: #333; /* Warna teks default */
+    font-weight: 500; /* Ketebalan font */
+    text-decoration: none; /* Menghilangkan garis bawah */
+    transition: color 0.2s; /* Animasi perubahan warna */
 }
 
+/* 
+NAV LINK HOVER & ACTIVE - EFEK SAAT HOVER DAN AKTIF
+==================================================
+Warna hijau (#27ae60) saat hover atau menu aktif
+Memberikan feedback visual kepada user
+*/
 .nav-link:hover,
 .nav-link.active {
-    color: #27ae60;
+    color: #27ae60; /* Warna hijau saat hover/active */
 }
 
+/* 
+NAV LINK ACTIVE/HOVER AFTER - INDIKATOR DOT
+===========================================
+Pseudo-element ::after untuk membuat dot indikator
+Dot hijau muncul di bawah menu yang aktif atau hover
+*/
 .nav-link.active::after,
 .nav-link:hover::after {
-    content: "";
-    display: block;
-    margin: 0 auto;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #27ae60;
-    margin-top: 6px;
+    content: ""; /* Konten kosong untuk pseudo-element */
+    display: block; /* Display block untuk dot */
+    margin: 0 auto; /* Posisi horizontal di tengah */
+    width: 8px; /* Lebar dot */
+    height: 8px; /* Tinggi dot */
+    border-radius: 50%; /* Membuat dot berbentuk lingkaran */
+    background: #27ae60; /* Warna dot hijau */
+    margin-top: 6px; /* Jarak dari teks ke dot */
 }
 
+/* 
+NAV ICONS - CONTAINER ICON NAVBAR
+=================================
+Container untuk icon-icon di navbar (bell, history, logout)
+Menggunakan flexbox untuk layout horizontal
+Gap 1rem memberikan jarak antar icon
+*/
 .nav-icons {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    height: 40px;
+    display: flex; /* Layout horizontal */
+    align-items: center; /* Posisi vertikal di tengah */
+    gap: 1rem; /* Jarak antar icon */
+    height: 40px; /* Tinggi container */
 }
 
+/* 
+NAV ICONS IMG - STYLING ICON NAVBAR
+===================================
+Styling untuk icon-icon di navbar
+Border dan border-radius memberikan frame yang rapi
+Object-fit contain memastikan icon tidak terdistorsi
+*/
 .nav-icons img {
-    width: 36px;
-    height: 36px;
-    padding: 0.3rem;
-    border: 1px solid #ccc;
-    border-radius: 8px;
-    object-fit: contain;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    width: 36px; /* Lebar icon */
+    height: 36px; /* Tinggi icon */
+    padding: 0.3rem; /* Padding dalam icon */
+    border: 1px solid #ccc; /* Border abu-abu */
+    border-radius: 8px; /* Sudut rounded */
+    object-fit: contain; /* Icon tidak terdistorsi */
+    display: flex; /* Untuk centering */
+    align-items: center; /* Posisi vertikal tengah */
+    justify-content: center; /* Posisi horizontal tengah */
 }
 
+/* 
+NAV ICONS LOGOUT - ICON LOGOUT KHUSUS
+====================================
+Icon logout tidak memiliki border untuk tampilan yang berbeda
+*/
 .nav-icons img.logout-icons {
-    border: none;
+    border: none; /* Tidak ada border */
 }
 
+/* 
+NAV ICONS HISTORY - ICON HISTORY KHUSUS
+======================================
+Icon history dengan ukuran yang berbeda dan tanpa padding
+*/
 .nav-icons img.history-icon {
-    width: 40px;
-    height: 40px;
-    padding: 0;
-    border-radius: 8px;
-    object-fit: cover;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    width: 40px; /* Lebar lebih besar */
+    height: 40px; /* Tinggi lebih besar */
+    padding: 0; /* Tidak ada padding */
+    border-radius: 8px; /* Sudut rounded */
+    object-fit: cover; /* Gambar mengisi container */
+    display: flex; /* Untuk centering */
+    align-items: center; /* Posisi vertikal tengah */
+    justify-content: center; /* Posisi horizontal tengah */
 }
 
-.btn-primary {
-    background-color: #27ae60;
-    color: #fff;
-    padding: 0.5rem 1rem;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-    height: 40px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+/* 
+NAV ICONS BUTTON PRIMARY - TOMBOL PRIMARY DI NAVBAR
+==================================================
+Styling untuk tombol primary di navbar dengan warna hijau
+!important digunakan untuk override styling Bootstrap
+*/
+.nav-icons .btn-primary {
+    background-color: #27ae60 !important; /* Warna hijau */
+    color: #fff !important; /* Warna teks putih */
+    padding: 0.4rem 0.8rem !important; /* Padding tombol */
+    border: none !important; /* Tidak ada border */
+    border-radius: 6px !important; /* Sudut rounded */
+    cursor: pointer !important; /* Cursor pointer */
+    height: 32px !important; /* Tinggi tombol */
+    display: flex !important; /* Layout flexbox */
+    align-items: center !important; /* Posisi vertikal tengah */
+    justify-content: center !important; /* Posisi horizontal tengah */
+    text-decoration: none !important; /* Tidak ada garis bawah */
+    font-weight: 500 !important; /* Ketebalan font */
+    font-size: 14px !important; /* Ukuran font */
+    transition: background-color 0.2s ease !important; /* Animasi hover */
 }
 
+/* 
+NAV ICONS BUTTON PRIMARY HOVER - EFEK HOVER TOMBOL
+=================================================
+Warna hijau yang lebih gelap saat hover
+Memberikan feedback visual kepada user
+*/
+.nav-icons .btn-primary:hover {
+    background-color: #1c5e2c !important; /* Warna hijau gelap */
+    color: #fff !important; /* Warna teks tetap putih */
+    text-decoration: none !important; /* Tidak ada garis bawah */
+}
+
+/* 
+BUTTON OUTLINE - TOMBOL OUTLINE
+===============================
+Tombol dengan border hijau dan background transparan
+Digunakan untuk tombol secondary
+*/
 .btn-outline {
-    background-color: transparent;
-    color: #27ae60;
-    padding: 0.4rem 1rem;
-    border: 2px solid #27ae60;
-    border-radius: 8px;
-    cursor: pointer;
+    background-color: transparent; /* Background transparan */
+    color: #27ae60; /* Warna teks hijau */
+    padding: 0.4rem 1rem; /* Padding tombol */
+    border: 2px solid #27ae60; /* Border hijau */
+    border-radius: 8px; /* Sudut rounded */
+    cursor: pointer; /* Cursor pointer */
 }
 
+/* 
+BUTTON OUTLINE HOVER - EFEK HOVER TOMBOL OUTLINE
+===============================================
+Saat hover, background menjadi hijau dan teks menjadi putih
+*/
 .btn-outline:hover {
-    background-color: #1c5e2c;
+    background-color: #1c5e2c; /* Background hijau gelap */
 }
 
-/* Hero */
+/* 
+BUTTON PRIMARY HOVER - EFEK HOVER TOMBOL PRIMARY
+===============================================
+Styling untuk tombol primary saat hover
+Warna hijau gelap dengan teks putih
+*/
+.btn-primary:hover {
+    background-color: #1c5e2c; /* Background hijau gelap */
+    color: #fff; /* Warna teks putih */
+    text-decoration: none; /* Tidak ada garis bawah */
+}
+
+/* 
+HERO - BAGIAN UTAMA HALAMAN
+===========================
+Hero section dengan layout flexbox untuk gambar dan teks
+Gap 40px memberikan jarak antara gambar dan teks
+Margin-bottom 250px memberikan ruang untuk konten berikutnya
+*/
 .hero {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 40px;
-    padding: 40px 60px;
-    margin-bottom: 250px;
+    display: flex; /* Layout flexbox */
+    align-items: center; /* Posisi vertikal di tengah */
+    justify-content: space-between; /* Distribusi ruang */
+    gap: 40px; /* Jarak antar elemen */
+    padding: 40px 60px; /* Padding dalam hero */
+    margin-bottom: 250px; /* Margin bawah untuk ruang */
 }
 
+/* 
+HERO LEFT - BAGIAN GAMBAR HERO
+==============================
+Container untuk gambar hero dengan positioning absolute
+Width 600px dan height 400px memberikan ruang untuk overlapping
+*/
 .hero-left {
-    position: relative;
-    width: 600px; /* beri ruang untuk overlap horizontal */
-    height: 400px; /* cukup untuk overlap vertikal */
+    position: relative; /* Untuk positioning child elements */
+    width: 600px; /* Lebar container */
+    height: 400px; /* Tinggi container */
 }
 
+/* 
+HERO LEFT IMAGE - GAMBAR DALAM HERO
+===================================
+Styling untuk gambar dalam hero section
+Position absolute memungkinkan overlapping
+Box-shadow memberikan efek kedalaman
+Transition memberikan animasi smooth
+*/
 .hero-left img {
-    position: absolute;
-    width: 472px;
-    height: 314px;
-    object-fit: cover;
-    border-radius: 16px;
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
-    transition: 0.3s ease;
+    position: absolute; /* Positioning absolute untuk overlapping */
+    width: 472px; /* Lebar gambar */
+    height: 314px; /* Tinggi gambar */
+    object-fit: cover; /* Gambar mengisi container */
+    border-radius: 16px; /* Sudut rounded */
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1); /* Shadow untuk efek kedalaman */
+    transition: 0.3s ease; /* Animasi smooth */
 }
 
-/* Gambar belakang */
+/* 
+GAMBAR BELAKANG - LAYER PERTAMA
+===============================
+Gambar pertama dengan z-index 1 (di belakang)
+Top 80px dan left 130px untuk posisi overlapping
+*/
 .hero-left img:first-child {
-    top: 80px; /* geser ke bawah */
-    left: 130px; /* geser ke kanan */
-    z-index: 1;
+    top: 80px; /* Posisi dari atas */
+    left: 130px; /* Posisi dari kiri */
+    z-index: 1; /* Layer di belakang */
 }
 
-/* Gambar depan (di atas sedikit dan geser ke kanan) */
+/* 
+GAMBAR DEPAN - LAYER KEDUA
+==========================
+Gambar kedua dengan z-index 2 (di depan)
+Top 250px dan left 300px untuk posisi overlapping
+*/
 .hero-left img:last-child {
-    top: 250px; /* geser ke bawah */
-    left: 300px; /* geser ke kanan */
-    z-index: 2;
+    top: 250px; /* Posisi dari atas */
+    left: 300px; /* Posisi dari kiri */
+    z-index: 2; /* Layer di depan */
 }
 
+/* 
+HERO RIGHT - BAGIAN TEKS HERO
+=============================
+Container untuk teks hero dengan flex 1
+Padding-left dan padding-top untuk spacing
+Max-width 600px membatasi lebar teks
+*/
 .hero-right {
-    flex: 1;
-    padding-left: 20px;
-    padding-top: 130px;
-    max-width: 600px;
+    flex: 1; /* Mengambil ruang yang tersedia */
+    padding-left: 20px; /* Padding kiri */
+    padding-top: 130px; /* Padding atas */
+    max-width: 600px; /* Lebar maksimal */
 }
 
+/* 
+HERO RIGHT HEADING - JUDUL HERO
+===============================
+Styling untuk judul utama hero section
+Font size 48px memberikan penekanan visual
+Warna hijau (#28a745) sesuai tema aplikasi
+*/
 .hero-right h1 {
-    font-size: 48px;
-    color: #28a745;
-    font-weight: bold;
-    margin-bottom: 16px;
+    font-size: 48px; /* Ukuran font besar */
+    color: #28a745; /* Warna hijau */
+    font-weight: bold; /* Teks bold */
+    margin-bottom: 16px; /* Jarak dengan elemen berikutnya */
 }
 
+/* 
+HERO RIGHT PARAGRAPH - TEKS HERO
+================================
+Styling untuk paragraf dalam hero section
+Font size 20px untuk keterbacaan yang baik
+Margin-bottom memberikan jarak dengan elemen berikutnya
+*/
 .hero-right p {
-    font-size: 20px;
-    margin-bottom: 16px;
+    font-size: 20px; /* Ukuran font */
+    margin-bottom: 16px; /* Jarak dengan elemen berikutnya */
 }
 
-.btn-primary {
-    background-color: #28a745;
-    color: white;
-    font-size: 16px;
-    padding: 10px 16px;
-    font-weight: 200;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-}
-
+/* 
+PRODUK - BAGIAN PRODUK UNGGULAN
+===============================
+Section untuk menampilkan produk unggulan
+Styling untuk bagian produk
+*/
 /* Produk */
 .produk-hero {
     display: flex;
@@ -234,6 +405,51 @@ body {
 
 .lihat-btn:hover {
     background-color: #1c5e2c;
+}
+
+/* Social Buttons - Instagram and WhatsApp */
+.social-buttons {
+    display: flex;
+    gap: 16px;
+    margin-top: 24px;
+}
+
+.social-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.social-btn i {
+    font-size: 18px;
+}
+
+.instagram-btn {
+    background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+    color: white;
+}
+
+.instagram-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(220, 39, 67, 0.3);
+}
+
+.whatsapp-btn {
+    background-color: #25d366;
+    color: white;
+}
+
+.whatsapp-btn:hover {
+    background-color: #128c7e;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
 }
 
 .produk-kanan {
@@ -378,6 +594,32 @@ body {
     font-size: 14px;
     color: #444;
     margin: 0;
+}
+
+.button-group {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+}
+/* Tombol hijau */
+.button-group a {
+    text-decoration: none;
+    font-weight: bold;
+    background-color: #4caf50;
+    color: white;
+    border: 1px solid #4caf50;
+    border-radius: 32px;
+    padding: 8px 18px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.button-group a:hover {
+    background-color: white;
+    color: #4caf50;
 }
 
 .btn-masukan {

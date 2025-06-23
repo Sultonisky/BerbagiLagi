@@ -1,38 +1,98 @@
+/* ========================================== */
+/* CSS LOGIN & REGISTER - STYLING HALAMAN AUTH */
+/* ========================================== */
+/* 
+File ini berisi styling khusus untuk halaman login dan register
+Styling ini menggunakan warna hijau (#28a745) sebagai tema utama
+Desain mengikuti modern card layout dengan background image di sisi kiri
+*/
+
+/* 
+STYLING UNTUK BODY
+==================
+Mengatur font family dan background color untuk seluruh halaman
+Font Nunito memberikan tampilan yang modern dan mudah dibaca
+Background color hijau muda (#f0fdf4) memberikan kesan fresh dan natural
+*/
 body {
-    font-family: "Nunito", sans-serif;
-    background-color: #f0fdf4;
+    font-family: "Nunito", sans-serif;  /* Font family untuk seluruh halaman */
+    background-color: #f0fdf4;  /* Background color hijau muda */
 }
 
+/* 
+STYLING UNTUK CARD MODERN
+=========================
+Card ini digunakan untuk container form login dan register
+Border radius 1rem memberikan sudut yang rounded dan modern
+Box shadow dengan warna hijau memberikan efek bayangan yang elegan
+Overflow hidden memastikan konten tidak keluar dari card
+*/
 .card-modern {
-    border: none;
-    border-radius: 1rem;
-    box-shadow: 0 0 30px rgba(0, 128, 0, 0.1);
-    overflow: hidden;
+    border: none;  /* Menghilangkan border default */
+    border-radius: 1rem;  /* Membuat sudut rounded */
+    box-shadow: 0 0 30px rgba(0, 128, 0, 0.1);  /* Bayangan hijau dengan opacity 10% */
+    overflow: hidden;  /* Menyembunyikan konten yang keluar dari card */
 }
 
+/* 
+STYLING UNTUK FORM CONTROL FOCUS
+================================
+Mengatur tampilan input field saat mendapat focus (diklik)
+Border color hijau memberikan indikator visual yang jelas
+Box shadow hijau memberikan efek glow saat focus
+*/
 .form-control:focus {
-    border-color: #28a745;
-    box-shadow: 0 0 0 0.2rem rgba(40, 167, 69, 0.25);
+    border-color: #28a745;  /* Warna border hijau saat focus */
+    box-shadow: 0 0 0 0.2rem rgba(40, 167, 69, 0.25);  /* Glow effect hijau */
 }
 
+/* 
+STYLING UNTUK BUTTON SUCCESS
+============================
+Mengatur tampilan tombol submit dengan warna hijau
+Background color hijau (#28a745) sesuai dengan tema aplikasi
+Border none menghilangkan border default button
+*/
 .btn-success {
-    background-color: #28a745;
-    border: none;
+    background-color: #28a745;  /* Warna background hijau */
+    border: none;  /* Menghilangkan border */
 }
 
+/* 
+STYLING UNTUK BUTTON SUCCESS HOVER
+==================================
+Mengatur tampilan tombol saat mouse hover
+Background color lebih gelap (#218838) memberikan feedback visual
+Efek hover membuat tombol terasa lebih interaktif
+*/
 .btn-success:hover {
-    background-color: #218838;
+    background-color: #218838;  /* Warna hijau yang lebih gelap saat hover */
 }
 
+/* 
+STYLING UNTUK BACKGROUND SIDE IMAGE
+===================================
+Container untuk gambar background di sisi kiri form
+Background color hijau (#28a745) sebagai background gambar
+Display flex dengan align dan justify center untuk posisi tengah
+*/
 .bg-side-image {
-    background-color: #28a745;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    background-color: #28a745;  /* Background color hijau */
+    display: flex;  /* Menggunakan flexbox untuk layout */
+    align-items: center;  /* Posisi vertikal di tengah */
+    justify-content: center;  /* Posisi horizontal di tengah */
 }
 
+/* 
+STYLING UNTUK GAMBAR DI SIDE IMAGE
+==================================
+Mengatur tampilan gambar logo di dalam container
+Max-width 100% memastikan gambar tidak melebihi container
+Height auto menjaga aspect ratio gambar
+Object-fit cover memastikan gambar mengisi container dengan baik
+*/
 .bg-side-image img {
-    max-width: 100%;
-    height: auto;
-    object-fit: cover;
+    max-width: 100%;  /* Lebar maksimal 100% dari container */
+    height: auto;  /* Tinggi otomatis sesuai aspect ratio */
+    object-fit: cover;  /* Gambar mengisi container dengan baik */
 }

@@ -8,10 +8,15 @@ use App\Models\Claim;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
+/**
+ * Controller untuk mengelola klaim barang donasi
+ * Berisi fitur: lihat, tambah, edit, hapus klaim
+ */
 class ClaimController extends Controller
 {
     /**
-     * Display a listing of the claims.
+     * Tampilkan semua data klaim
+     * Display a listing of the claims
      */
     public function index()
     {
@@ -20,22 +25,24 @@ class ClaimController extends Controller
     }
 
     /**
-     * Show the form for creating a new claim.
+     * Tampilkan form tambah klaim
+     * Show the form for creating a new claim
      */
     public function create()
     {
-        $items = Item::where('status', 'tersedia')->get(); // Donatur akan pilih item yang ingin diklaim
-        $users = User::where('role', 'penerima')->get();
-
+        $items = Item::where('status', 'tersedia')->get(); // Ambil item yang tersedia untuk diklaim
+        $users = User::where('role', 'penerima')->get(); // Ambil user dengan role penerima
 
         return view('backend.claims.create', compact('items', 'users'));
     }
 
     /**
-     * Store a newly created claim in storage.
+     * Simpan data klaim baru ke database
+     * Store a newly created claim in storage
      */
     public function store(Request $request)
     {
+        // Validasi input dari form
         $request->validate([
             'item_id' => 'required|exists:items,id',
             'receiver_id' => 'required|exists:users,id',
@@ -45,6 +52,7 @@ class ClaimController extends Controller
             'status' => 'required|in:menunggu,disetujui,ditolak',
         ]);
 
+        // Buat klaim baru
         $claim = Claim::create([
             'item_id' => $request->item_id,
             'receiver_id' => $request->receiver_id,
@@ -52,20 +60,20 @@ class ClaimController extends Controller
             'email' => $request->email,
             'address' => $request->address,
             'status' => $request->status,
-            'claimed_at' => now(),
+            'claimed_at' => now(), // Catat waktu klaim dibuat
         ]);
 
+        // Update status item menjadi 'proses'
         $claim->item->update([
             'status' => 'proses',
         ]);
 
-        return redirect()->route('backend.claims.index')->with('success', 'Claim berhasil dibuat.');
+        return redirect()->route('claims.index')->with('success', 'Claim berhasil dibuat.');
     }
 
-
-
     /**
-     * Display the specified claim.
+     * Tampilkan detail klaim
+     * Display the specified claim
      */
     public function show(Claim $claim)
     {
@@ -73,37 +81,43 @@ class ClaimController extends Controller
     }
 
     /**
-     * Show the form for editing the specified claim.
+     * Tampilkan form edit klaim
+     * Show the form for editing the specified claim
      */
     public function edit(Claim $claim)
     {
-        $items = Item::all();
-        $users = User::where('role', 'penerima')->get();
+        $items = Item::all(); // Ambil semua item untuk dropdown
+        $users = User::where('role', 'penerima')->get(); // Ambil user dengan role penerima
         return view('backend.claims.edit', compact('claim', 'items', 'users'));
     }
 
     /**
-     * Update the specified claim in storage.
+     * Update data klaim di database
+     * Update the specified claim in storage
      */
     public function update(Request $request, Claim $claim)
     {
+        // Validasi input dari form
         $request->validate([
             'item_id' => 'required|exists:items,id',
             'status' => 'required|in:menunggu,disetujui,ditolak',
         ]);
 
+        // Update data klaim
         $claim->update([
             'item_id' => $request->item_id,
             'status' => $request->status,
             'approved_at' => in_array($request->status, ['disetujui', 'ditolak']) ? now()->toDateTimeString() : null,
         ]);
 
+        // Jika klaim disetujui, update status item menjadi 'didonasikan'
         if ($request->status === 'disetujui') {
             $claim->item->update([
                 'status' => 'didonasikan',
             ]);
         }
 
+        // Jika klaim ditolak, kembalikan status item menjadi 'tersedia' dan hapus klaim
         if ($request->status === 'ditolak') {
             $claim->item->update([
                 'status' => 'tersedia',
@@ -111,12 +125,16 @@ class ClaimController extends Controller
             $claim->delete();
         }
 
-        return redirect()->route('backend.claims.index')->with('success', 'Claim berhasil diperbarui.');
+        return redirect()->route('claims.index')->with('success', 'Claim berhasil diperbarui.');
     }
+
+    /**
+     * Hapus data klaim dari database
+     */
     public function destroy(Claim $claim)
     {
         $claim->delete();
 
-        return redirect()->route('backend.claims.index')->with('success', 'Claim berhasil dihapus.');
+        return redirect()->route('claims.index')->with('success', 'Claim berhasil dihapus.');
     }
 }

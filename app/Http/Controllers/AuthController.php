@@ -9,18 +9,28 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\ValidationException;
 
+/**
+ * Controller untuk mengelola autentikasi (login, register, logout)
+ * Berisi fitur: register, login, logout user
+ */
 class AuthController extends Controller
 {
-    // buat method untuk form register
+    /**
+     * Tampilkan form register
+     * Buat method untuk form register
+     */
     public function register()
     {
-        return view('auth.register'); // buat view untuk tampilkan halaman register
+        return view('auth.register'); // Buat view untuk tampilkan halaman register
     }
 
-    // buat method untuk submit form register yg diisi user
+    /**
+     * Simpan data user baru dari form register
+     * Buat method untuk submit form register yang diisi user
+     */
     public function registerSave(Request $request)
     {
-        // buat validasi
+        // Buat validasi input dari form register
         Validator::make($request->all(), [
             'nama' => 'required',
             'email' => 'required|email|unique:users,email',
@@ -28,60 +38,72 @@ class AuthController extends Controller
             'password' => 'required|string|min:8|confirmed',
         ])->validate();
 
-        // buat user baru dan masukkan ke DB
+        // Buat user baru dan masukkan ke database
         User::create([
             'nama' => $request->nama,
             'email' => $request->email,
             'phone' => $request->phone,
-            'password' => Hash::make($request->password),
+            'password' => Hash::make($request->password), // Hash password untuk keamanan
         ]);
 
-        // redirect ke halaman login setelah register berhasil
+        // Redirect ke halaman login setelah register berhasil
         return redirect()->route('login');
     }
 
-    // buat method untuk halaman login
+    /**
+     * Tampilkan form login
+     * Buat method untuk halaman login
+     */
     public function login()
     {
-        return view('auth.login'); // buat view untuk tampilkan halaman login
+        return view('auth.login'); // Buat view untuk tampilkan halaman login
     }
 
-    // buat method untuk submit form login yg diisi oleh user
+    /**
+     * Proses login user
+     * Buat method untuk submit form login yang diisi oleh user
+     */
     public function loginAction(Request $request)
     {
-        // buat validasi
+        // Buat validasi input dari form login
         Validator::make($request->all(), [
             'email' => 'required|email',
             'password' => 'required'
         ])->validate();
 
-        // buat login
+        // Coba login dengan email dan password
         if (!Auth::attempt($request->only('email', 'password'), $request->boolean('remember'))) {
             throw ValidationException::withMessages([
                 'email' => trans('auth.failed')
             ]);
         }
 
-        // buat session
+        // Regenerate session untuk keamanan
         $request->session()->regenerate();
 
         $user = Auth::user();
 
         // Redirect sesuai role (jika admin ke dashboard dan jika penerima ke beranda/frontend)
         if ($user->role === 'admin') {
-            return redirect()->route('backend.dashboard');
+            return redirect()->route('dashboard');
         } else {
             return redirect()->route('beranda');
         }
     }
 
-    // buat method untuk logout
+    /**
+     * Proses logout user
+     * Buat method untuk logout
+     */
     public function logout(Request $request)
     {
+        // Logout user dari sistem
         Auth::guard('web')->logout();
 
+        // Invalidate session untuk keamanan
         $request->session()->invalidate();
 
+        // Redirect ke halaman utama
         return redirect('/');
     }
 }

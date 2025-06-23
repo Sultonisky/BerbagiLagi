@@ -8,33 +8,39 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
 
+/**
+ * Controller untuk mengelola data pengguna
+ * Berisi fitur: lihat, tambah, edit, hapus user dan profil
+ */
 class UserController extends Controller
 {
-    // Tampilkan semua user
-    public function index() // buat manggil tampilan index 
+    /**
+     * Tampilkan semua data pengguna
+     * Buat manggil tampilan index
+     */
+    public function index()
     {
-        $users = User::latest()->get(); // ambil model User/tabel users di DB untuk ditampilkan
-        return view('backend.users.index', compact('users')); // buat view yg menampilkan data dari model User
+        $users = User::latest()->get(); // Ambil model User/tabel users di DB untuk ditampilkan
+        return view('backend.users.index', compact('users')); // Buat view yang menampilkan data dari model User
     }
 
-    public function penerima() // tampilkan user dengan role penerima
+   
+    /**
+     * Tampilkan form tambah pengguna
+     * Untuk menampilkan form create untuk tabel users
+     */
+    public function create()
     {
-        // ambil dari Model/table users di DB yg rolenya penerima
-        $users = User::where('role', 'penerima')->get();
-        // view untuk penerima dan ambil data di model User tadi
-        return view('backend.penerima.index', compact('users'));
+        return view('backend.users.create'); // Buat tampilannya di view yang berisi form untuk create users
     }
 
-    // Tampilkan form create
-    public function create() // untuk menampilkan form create untuk tabel users
+    /**
+     * Simpan data pengguna baru ke database
+     * Buat simpan data dari form yang tadi sudah diisi
+     */
+    public function store(Request $request)
     {
-        return view('backend.users.create'); // buat tampilannya di view yg berisi form untuk create users
-    }
-
-    // Simpan user baru
-    public function store(Request $request) // buat simpan data dari form yg tadi sudah diisi
-    {
-        // buat validasi dari form create tsb (kalo nama maksimalnya brp, email harus berbeda 1 sama lain, gambar harus jpg,jpeg dll)
+        // Buat validasi dari form create (nama maksimal, email harus unik, gambar harus jpg,jpeg dll)
         $validated = $request->validate([
             'nama' => 'required|string|max:255',
             'email' => 'required|email|unique:users,email',
@@ -45,42 +51,47 @@ class UserController extends Controller
             'foto' => 'nullable|image|mimes:jpeg,png,jpg|max:2048',
         ]);
 
-        // jika users masukkan foto di form create maka akan disimpan di folder storage/img-users
-        // dan nama di DB dibuat berbeda 1 sama lain
+        // Jika user memasukkan foto di form create maka akan disimpan di folder storage/img-users
         if ($request->hasFile('foto')) {
             $validated['foto'] = $request->file('foto')->store('img-users', 'public');
         }
 
-
-
-        // password otomatis dibuat hash di DB (agar tidak diketahui bahkan user admin)
+        // Password otomatis dibuat hash di DB (agar tidak diketahui bahkan user admin)
         $validated['password'] = Hash::make($validated['password']);
 
-        // jika validasinya lolos semua maka simpan data users dari form yg disubmit ke DB
+        // Jika validasinya lolos semua maka simpan data users dari form yang disubmit ke DB
         User::create($validated);
 
-        // lalu redirect ke halaman index dengan alert success
-        return redirect()->route('backend.users.index')->with('success', 'User berhasil ditambahkan.');
+        // Redirect ke halaman index dengan pesan sukses
+        return redirect()->route('users.index')->with('success', 'User berhasil ditambahkan.');
     }
 
-
-    // Tampilkan detail user
+    /**
+     * Tampilkan detail pengguna
+     * Untuk menampilkan detail user biasa (admin/donatur)
+     */
     public function show(User $user)
     {
-        return view('backend.users.show', compact('user')); // buat tampilan di view yg ambil data dari model User di DB
+        return view('backend.users.show', compact('user')); // View untuk detail user biasa
     }
 
-    // Tampilkan form edit
+    
+
+    /**
+     * Tampilkan form edit pengguna
+     */
     public function edit(User $user)
     {
-        // buat tampilan form edit di view yg ambil data dari model User di DB
+        // Buat tampilan form edit di view yang ambil data dari model User di DB
         return view('backend.users.edit', compact('user'));
     }
 
-    // Update user
+    /**
+     * Update data pengguna di database
+     */
     public function update(Request $request, User $user)
     {
-        // buat validasi dari form create tsb (kalo nama maksimalnya brp, email harus berbeda 1 sama lain, gambar harus jpg,jpeg dll)
+        // Buat validasi dari form edit (nama maksimal, email harus unik, gambar harus jpg,jpeg dll)
         $validated = $request->validate([
             'nama' => 'required|string|max:255',
             'email' => 'required|email|unique:users,email,' . $user->id,
@@ -90,9 +101,9 @@ class UserController extends Controller
             'password' => 'nullable|string|min:6',
         ]);
 
-        // jika users masukkan foto baru di form edit maka akan disimpan di folder storage/img-users
-        // dan nama di DB dibuat berbeda 1 sama lain
+        // Jika user memasukkan foto baru di form edit maka akan disimpan di folder storage/img-users
         if ($request->hasFile('foto')) {
+            // Hapus foto lama jika ada
             if ($user->foto && Storage::disk('public')->exists($user->foto)) {
                 Storage::disk('public')->delete($user->foto);
             }
@@ -100,78 +111,34 @@ class UserController extends Controller
             $validated['foto'] = $request->file('foto')->store('img-users', 'public');
         }
 
-
-
-        // validasi password yg dimasukkkan jika 
+        // Validasi password yang dimasukkan jika ada
         if ($request->filled('password')) {
             $validated['password'] = Hash::make($request->password);
         } else {
             unset($validated['password']);
         }
 
-        // // jika validasinya lolos semua maka simpan data users yg baru dari form yg disubmit ke DB
+        // Jika validasinya lolos semua maka simpan data users yang baru dari form yang disubmit ke DB
         $user->update($validated);
 
-        // lalu redirect ke halaman index dengan alert success
-        return redirect()->route('backend.users.index')->with('success', 'User berhasil diperbarui.');
+        // Redirect ke halaman index dengan pesan sukses
+        return redirect()->route('users.index')->with('success', 'User berhasil diperbarui.');
     }
 
-
-    // Hapus user
+    /**
+     * Hapus data pengguna dari database
+     */
     public function destroy(User $user)
     {
-        // jika user punya foto maka hapus foto tsb
+        // Jika user punya foto maka hapus foto tersebut
         if ($user->foto) {
             Storage::disk('public')->delete($user->foto);
         }
         $user->delete();
-        // lalu redirect ke halaman index dengan alert success
-        return redirect()->route('backend.users.index')->with('success', 'User berhasil dihapus.');
+        
+        // Redirect ke halaman index dengan pesan sukses
+        return redirect()->route('users.index')->with('success', 'User berhasil dihapus.');
     }
 
-
-    // menampilkan view profile untuk admin di dashboard
-    public function profile()
-    {
-        $user = auth()->user(); // ambil data dari admin yg login
-        return view('backend.profile.profile', compact('user')); // view untuk proile dan ambil data dari admin yg login
-    }
-
-    // form untuk admin edit profilenya
-    public function editProfile()
-    {
-        $user = auth()->user(); // ambil data dari admin yg login
-        return view('backend.profile.edit', compact('user')); // view untuk edit profile admin dan ambil data dari admin yg login
-    }
-
-    // update untuk admin yg edit profile
-    public function updateProfile(Request $request)
-    {
-        $user = User::findOrFail(Auth::id());
-
-        $request->validate([
-            'nama' => 'required|string|max:255',
-            'phone' => 'nullable|string|max:20',
-            'address' => 'nullable|string|max:255',
-            'foto' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
-        ]);
-
-        $data = [
-            'nama' => $request->nama,
-            'phone' => $request->phone,
-            'address' => $request->address,
-        ];
-
-        if ($request->hasFile('foto')) {
-            if ($user->foto && Storage::disk('public')->exists($user->foto)) {
-                Storage::disk('public')->delete($user->foto);
-            }
-
-            $data['foto'] = $request->file('foto')->store('img-users', 'public');
-        }
-
-        $user->update($data);
-
-        return redirect()->route('backend.profile.show')->with('success', 'Profil berhasil diperbarui.');
-    }
+    
 }

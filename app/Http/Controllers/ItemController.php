@@ -12,31 +12,44 @@ use App\Models\ItemStatusLog;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 
+/**
+ * Controller untuk mengelola barang donasi
+ * Berisi fitur: lihat, tambah, edit, hapus barang
+ */
 class ItemController extends Controller
 {
-    // menampilkan halaman index item
+    /**
+     * Tampilkan semua data barang
+     * Menampilkan halaman index item
+     */
     public function index()
     {
-        // ambil data dari Model Item sekaligus dengan model User, Category, Images, Claims melalui relasi
+        // Ambil data dari Model Item sekaligus dengan model User, Category, Claims melalui relasi
         $items = Item::with(['user', 'category', 'claims'])
             ->orderBy('created_at', 'desc')
             ->get();
 
-        return view('backend.items.index', compact('items')); // buat view dan kirim data ke view
+        return view('backend.items.index', compact('items')); // Buat view dan kirim data ke view
     }
 
-    // untuk menampilkan form create
+    /**
+     * Tampilkan form tambah barang
+     * Untuk menampilkan form create
+     */
     public function create()
     {
-        // ambil data dari model Category
+        // Ambil data dari model Category untuk dropdown
         $categories = Category::all();
-        return view('backend.items.create', compact('categories')); // buat view dan kirim data ke view
+        return view('backend.items.create', compact('categories')); // Buat view dan kirim data ke view
     }
 
-    // untuk menyimpan data dan inputan di form create
+    /**
+     * Simpan data barang baru ke database
+     * Untuk menyimpan data dan inputan di form create
+     */
     public function store(Request $request)
     {
-        // validasi inputan di form create
+        // Validasi inputan di form create
         $validatedData = $request->validate([
             'foto' => 'required|image|mimes:jpeg,png,jpg|max:2048',
             'name' => 'required|string|max:255',
@@ -46,44 +59,52 @@ class ItemController extends Controller
             'description' => 'nullable|string',
         ]);
 
-        // jika input foro maka Simpan foto ke folder storage/img-items
+        // Jika ada input foto, simpan foto ke folder storage/img-items
         if ($request->hasFile('foto')) {
             // Simpan dan masukkan ke array validatedData
             $validatedData['foto'] = $request->file('foto')->store('img-items', 'public');
         }
 
+        // Set data tambahan untuk item
+        $validatedData['user_id'] = auth()->id(); // Catat user yang membuat item
+        $validatedData['status'] = 'tersedia';     // Atur default status dengan tersedia
 
-        // Simpan item
-        $validatedData['user_id'] = auth()->id(); // Jika ingin catat user yg buat
-        $validatedData['status'] = 'tersedia';     // Atur default statusnya dengan tersedia
-
-        // Simpan item ke DB jika lolos dari validasi
+        // Simpan item ke database jika lolos dari validasi
         Item::create($validatedData);
 
-        // kembali ke halaman index dengan alert success
-        return redirect()->route('backend.items.index')->with('success', 'Item berhasil disimpan!');
+        // Kembali ke halaman index dengan pesan sukses
+        return redirect()->route('items.index')->with('success', 'Item berhasil disimpan!');
     }
 
-
-    // untuk menampilkan detail item
+    /**
+     * Tampilkan detail barang
+     * Untuk menampilkan detail item
+     */
     public function show(Item $item)
     {
-        // ambil data dari model Category
+        // Ambil data dari model Category untuk dropdown
         $categories = Category::all();
-        return view('backend.items.show', compact('item', 'categories')); // buat view dan kirim data ke view
+        return view('backend.items.show', compact('item', 'categories')); // Buat view dan kirim data ke view
     }
 
-    // untuk menampilkan form edit
+    /**
+     * Tampilkan form edit barang
+     * Untuk menampilkan form edit
+     */
     public function edit(Item $item)
     {
-        // ambil data dari model Category
+        // Ambil data dari model Category untuk dropdown
         $categories = Category::all();
-        return view('backend.items.edit', compact('item', 'categories')); // buat view dan kirim data ke view
+        return view('backend.items.edit', compact('item', 'categories')); // Buat view dan kirim data ke view
     }
 
-    // untuk menyimpan data dan inputan di form edit
+    /**
+     * Update data barang di database
+     * Untuk menyimpan data dan inputan di form edit
+     */
     public function update(Request $request, Item $item)
     {
+        // Validasi input dari form edit
         $validatedData = $request->validate([
             'foto' => 'nullable|image|mimes:jpeg,png,jpg|max:2048',
             'name' => 'required|string|max:255',
@@ -95,34 +116,32 @@ class ItemController extends Controller
 
         // Jika ada foto baru, hapus yang lama dan simpan yang baru
         if ($request->hasFile('foto')) {
+            // Hapus foto lama jika ada
             if ($item->foto && Storage::disk('public')->exists($item->foto)) {
                 Storage::disk('public')->delete($item->foto);
             }
 
-            // simpan path baru ke validatedData
+            // Simpan foto baru ke storage
             $validatedData['foto'] = $request->file('foto')->store('img-items', 'public');
         }
 
+        // Update data item
         $item->update($validatedData);
 
-        return redirect()->route('backend.items.index')->with('success', 'Item berhasil diperbarui!');
+        // Kembali ke halaman index dengan pesan sukses
+        return redirect()->route('items.index')->with('success', 'Item berhasil diperbarui!');
     }
 
-
-
-
-    // untuk menghapus item
+    /**
+     * Hapus data barang dari database
+     * Untuk menghapus item
+     */
     public function destroy(Item $item)
     {
-        // hapus item dari DB 
+        // Hapus item dari database
         $item->delete();
-        // kembali ke halaman index dengan alert success
-        return redirect()->route('backend.items.index')->with('success', 'Barang berhasil dihapus.');
+        
+        // Kembali ke halaman index dengan pesan sukses
+        return redirect()->route('items.index')->with('success', 'Barang berhasil dihapus.');
     }
-
-    // public function showLogStatus(Item $item)
-    // {
-    //     $logs = ItemStatusLog::with('item')->latest('changed_at')->get();
-    //     return view('backend.items.logStatus', compact('logs'));
-    // }
 }
