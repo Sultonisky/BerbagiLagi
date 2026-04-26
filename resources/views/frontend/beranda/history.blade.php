@@ -59,9 +59,8 @@
         <!-- $claims adalah variable yang dikirim dari BerandaController -->
         @foreach ($claims as $claim)
             <div class="request-card">
-                <!-- Menampilkan foto item dari storage -->
-                <!-- asset('storage/img-items/' . $claim->item->foto) akan mengambil foto dari storage/app/public/img-items -->
-                <img src="{{ asset('storage/' . $claim->item->foto) }}" alt="Item" class="item-image">
+                <!-- Menampilkan foto item menggunakan accessor foto_url -->
+                <img src="{{ $claim->item->foto_url }}" alt="Item" class="item-image">
                 <!-- Menampilkan nama item menggunakan relationship -->
                 <div class="item-nama">{{ $claim->item->name }}</div>
                 <!-- Menampilkan tanggal approval dengan format Indonesia -->
