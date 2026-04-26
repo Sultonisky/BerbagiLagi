@@ -97,7 +97,7 @@
         @foreach ($items as $item)
             <div class="produk-kanan">
                 <div class="produk-card">
-                    <img src="{{ asset('storage/' . $item->foto) }}" alt="Produk">
+                    <img src="{{ $item->foto_url }}" alt="Produk">
                     <div class="produk-info">
                         <!-- Menampilkan nama kategori dan nama item -->
                         <!-- $item->category->name menggunakan relationship untuk mengambil nama kategori -->
