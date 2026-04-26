@@ -78,10 +78,9 @@
                     {{-- <form action="{{ route('itemsClaim', $item->id) }}" method="POST">
                         @csrf
                         <input type="hidden" name="item_id" value="{{ $item->id }}"> --}}
-                    <!-- Menampilkan foto item dari storage -->
-                    <!-- asset('storage/' . $item->foto) akan mengambil foto dari folder storage/app/public -->
-                    <!-- $item->foto adalah nama file foto yang tersimpan di database -->
-                    <img src="{{ asset('storage/' . $item->foto) }}" alt="Produk">
+                    <!-- Menampilkan foto item menggunakan accessor foto_url -->
+                    <!-- Accessor ini otomatis mendeteksi apakah foto berasal dari seeder atau upload manual -->
+                    <img src="{{ $item->foto_url }}" alt="Produk">
                     <div class="produk-info">
                         <!-- Menampilkan nama kategori dan nama item -->
                         <!-- $item->category->name menggunakan relationship untuk mengambil nama kategori -->
