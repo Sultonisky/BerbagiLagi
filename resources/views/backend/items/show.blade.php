@@ -14,10 +14,10 @@
         <!-- Gambar di kiri -->
         <div class="col-md-4">
             <!-- 
-            Menampilkan foto barang
-            Foto diambil dari storage sesuai path di database
+            Menampilkan foto barang menggunakan accessor foto_url
+            Accessor ini otomatis mendeteksi apakah foto berasal dari seeder atau upload manual
             -->
-            <img src="{{ asset('storage/' . $item->foto) }}" class="foto-preview img-fluid mb-3"
+            <img src="{{ $item->foto_url }}" class="foto-preview img-fluid mb-3"
                 style="max-height: 250px; object-fit: cover;">
             <!-- 
             Input file hanya untuk tampilan (disabled), tidak bisa diubah di halaman ini
