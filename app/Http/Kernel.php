@@ -111,24 +111,15 @@ class Kernel extends HttpKernel
         'signed' => \App\Http\Middleware\ValidateSignature::class,  // Middleware untuk validasi signed URL
         'throttle' => \Illuminate\Http\Middleware\ThrottleRequests::class,  // Middleware untuk membatasi jumlah request
         'verified' => \Illuminate\Auth\Middleware\EnsureEmailIsVerified::class,  // Middleware untuk memastikan email terverifikasi
-    ];
-
-    protected $routeMiddleware = [
-        'role' => RoleHandle::class,
+        'role' => \App\Http\Middleware\RoleHandle::class, // Middleware untuk mengatur akses berdasarkan role
     ];
 
     /**
      * ==========================================
-     * CATATAN PENTING - ROUTE MIDDLEWARE SUDAH DEPRECATED
+     * CATATAN PENTING
      * ==========================================
      * 
      * Property $routeMiddleware sudah deprecated di Laravel 9+
      * Gunakan $middlewareAliases untuk mendefinisikan middleware
-     * 
-     * Contoh penggunaan yang benar:
-     * Route::get('/admin', [AdminController::class, 'index'])->middleware('role:admin');
-     * Route::get('/user', [UserController::class, 'index'])->middleware('role:user,admin');
-     * 
-     * Middleware 'role' sudah didefinisikan di $middlewareAliases di atas
      */
 }
