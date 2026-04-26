@@ -86,4 +86,29 @@ class Item extends Model
     {
         return $this->hasMany(Claim::class);
     }
+
+    /**
+     * Accessor untuk mendapatkan URL foto barang
+     * Mendukung foto dari seeder (admin_assets) dan upload manual (storage)
+     */
+    public function getFotoUrlAttribute()
+    {
+        // Jika tidak ada foto
+        if (!$this->foto) {
+            return asset('admin_assets/img/undraw_posting_photo.svg');
+        }
+
+        // Cek apakah foto ada di folder admin_assets/img/barang (Data Seeder)
+        if (file_exists(public_path('admin_assets/img/barang/' . $this->foto))) {
+            return asset('admin_assets/img/barang/' . $this->foto);
+        }
+
+        // Cek apakah foto ada di folder admin_assets/img (Data Seeder alternative path)
+        if (file_exists(public_path('admin_assets/img/' . $this->foto))) {
+            return asset('admin_assets/img/' . $this->foto);
+        }
+
+        // Jika tidak ada di assets, maka ambil dari storage (Upload Manual)
+        return asset('storage/' . $this->foto);
+    }
 }
