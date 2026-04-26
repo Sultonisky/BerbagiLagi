@@ -14,7 +14,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\PenerimaController;
 
 Route::get('/', function () {
-    return redirect()->route('login');
+    return redirect()->route('beranda');
 });
 
 // ROUTE AUTENTIKASI (Tanpa login)
@@ -30,7 +30,7 @@ Route::post('backend/register', [AuthController::class, 'registerSave'])->name('
 Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::resource('users', UserController::class); // menampilkan halaman users
     Route::resource('categories', CategoryController::class); // menampilkan halaman kategori
-    
+
     // Route untuk penerima menggunakan PenerimaController (sudah dipisah)
     Route::get('admin/penerima', [PenerimaController::class, 'penerima'])->name('penerima.index'); // menampilkan halaman penerima
     Route::get('admin/penerima/{user}', [PenerimaController::class, 'showPenerima'])->name('penerima.show'); // menampilkan detail penerima
@@ -49,14 +49,16 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
 
 
 
-// ROUTE KHUSUS UNTUK PENERIMA
+// ROUTE FRONTEND (Dapat diakses tanpa login)
+Route::get('/beranda', [BerandaController::class, 'beranda'])->name('beranda');
+Route::get('/penerima/items', [BerandaController::class, 'items'])->name('penerima.items');
+Route::get('/about', [BerandaController::class, 'about'])->name('about');
+Route::get('/contact', [BerandaController::class, 'contact'])->name('contact');
+
+// ROUTE KHUSUS UNTUK PENERIMA (Wajib login)
 Route::middleware(['auth', 'role:penerima'])->group(function () {
-    Route::get('/beranda', [BerandaController::class, 'beranda'])->name('beranda'); // menampilkan halaman beranda
-    Route::post('/items/claims', [BerandaController::class, 'claimItems'])->name('itemsClaim'); // menampilkan halaman form claim
-    Route::get('/penerima/items', [BerandaController::class, 'items'])->name('penerima.items'); // menampilkan halaman items
-    Route::get('/claim-form/{item}', [BerandaController::class, 'formClaim'])->name('claims.form'); // menampilkan halaman form claim 
-    Route::get('/about', [BerandaController::class, 'about'])->name('about'); // menampilkan halaman about
-    Route::get('/contact', [BerandaController::class, 'contact'])->name('contact'); // menampilkan halaman contact
-    Route::get('/history', [BerandaController::class, 'history'])->name('history'); // menampilkan halaman history
-    Route::post('/contact/post', [BerandaController::class, 'contactStore'])->name('contactStore'); // menyimpan data dari form contact
+    Route::post('/items/claims', [BerandaController::class, 'claimItems'])->name('itemsClaim');
+    Route::get('/claim-form/{item}', [BerandaController::class, 'formClaim'])->name('claims.form');
+    Route::get('/history', [BerandaController::class, 'history'])->name('history');
+    Route::post('/contact/post', [BerandaController::class, 'contactStore'])->name('contactStore');
 });
