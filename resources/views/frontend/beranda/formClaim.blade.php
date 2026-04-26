@@ -38,11 +38,9 @@
             {{-- Kolom Gambar Item - Menampilkan detail barang yang akan diajukan --}}
             <div class="col-lg-5 mb-4">
                 <div class="card shadow h-100">
-                    <!-- Menampilkan foto item dari storage menggunakan asset() helper -->
-                    <!-- $item adalah data yang dikirim dari BerandaController::formClaim($itemId) method -->
-                    <!-- asset('storage/img-items/' . $item->foto) akan mengambil foto dari folder storage/app/public/img-items -->
-                    <!-- $item->foto adalah nama file foto yang tersimpan di database -->
-                    <img src="{{ asset('storage/' . $item->foto) }}" class="card-img-top img-fluid"
+                    <!-- Menampilkan foto item menggunakan accessor foto_url -->
+                    <!-- Accessor ini otomatis mendeteksi apakah foto berasal dari seeder atau upload manual -->
+                    <img src="{{ $item->foto_url }}" class="card-img-top img-fluid"
                         alt="{{ $item->name }}" style="object-fit: contain; object-position: center; height: 300px;">
                     <div class="card-body">
                         <!-- Menampilkan nama item dari database -->
