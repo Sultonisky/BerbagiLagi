@@ -36,9 +36,9 @@
             <div class="col-md-4">
                 <!--
                                             Preview gambar barang yang sudah ada
-                                            Foto diambil dari storage sesuai path di database
+                                            Menggunakan accessor foto_url untuk mendukung seeder dan upload manual
                                             -->
-                <img class="foto-preview img-fluid mb-3 " src="{{ asset('storage/' . $item->foto) }}"
+                <img class="foto-preview img-fluid mb-3 " src="{{ $item->foto_url }}"
                     style="max-height: 250px; object-fit: cover; object-position: center;">
 
                 <!--
